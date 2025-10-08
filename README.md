@@ -1,0 +1,1 @@
+El proyecto de automatización de pruebas utiliza Selenium para interactuar con la aplicación web SauceDemo. El archivo principal `Test_PE.py` contiene la lógica de prueba, mientras que `funciones_auxiliares.py` se reserva para funciones que puedan ser reutilizadas en múltiples pruebas.
