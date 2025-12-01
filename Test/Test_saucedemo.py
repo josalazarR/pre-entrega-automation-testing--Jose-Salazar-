@@ -39,6 +39,29 @@ class TestLogin:
         
         driver.save_screenshot("01_login_exitoso.png")
 
+    def test_login_invalido(self, driver):
+    #Login con credenciales inválidas muestra mensaje de error y no permite entrar."""
+    # Ir a la página de login
+        driver.get("https://www.saucedemo.com/")
+        wait = WebDriverWait(driver, 10)
+
+    # Enviar credenciales inválidas
+        wait.until(EC.visibility_of_element_located((By.NAME, "user-name"))).send_keys("usuario_invalido")
+        driver.find_element(By.NAME, "password").send_keys("contrasena_incorrecta")
+        driver.find_element(By.ID, "login-button").click()
+
+    # Esperar y verificar que aparece el contenedor de error
+        error_el = wait.until(EC.visibility_of_element_located((By.CSS_SELECTOR, "[data-test='error']")))
+        assert error_el.is_displayed(), "No se mostró el mensaje de error esperado"
+    # Validar parte del texto (sea permisivo a pequeñas variaciones)
+        assert "Epic sadface" in error_el.text or "do not match" in error_el.text
+
+    # Verificar que seguimos en la página de login (URL no cambió)
+        assert driver.current_url == "https://www.saucedemo.com/", "Se navegó fuera de la página de login con credenciales inválidas"
+
+    # Captura para debugging
+        driver.save_screenshot("login_invalido.png")
+
 
 class TestInventario:
     """Casos de prueba para la página de inventario/catálogo."""
