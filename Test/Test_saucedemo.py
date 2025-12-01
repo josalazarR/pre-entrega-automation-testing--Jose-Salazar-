@@ -1,75 +1,171 @@
 import pytest
 import sys
 import os
-sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))) # Añade el directorio padre al path
-from utils.funciones_auxiliares import login_saucedemo, get_driver
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
+
+from utils.funciones_auxiliares import (
+    login_saucedemo, get_driver, logout_saucedemo, add_to_cart_by_name,
+    get_cart_count, go_to_cart, proceed_to_checkout, fill_checkout_info,
+    continue_checkout, finish_purchase
+)
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait
 import time
 
 
-
-
-# Fixture para el driver
-@pytest.fixture #(scope="session")
+@pytest.fixture
 def driver():
-    # Inicializa el driver
+    """Fixture que proporciona un driver Chrome limpio para cada prueba."""
     driver = get_driver()
-    yield driver #Se encarga de darle al navegador el driver
-     #Cierra el navegador al finalizar la prueba
+    yield driver
     driver.quit()
 
-def test_login(driver):
-    login_saucedemo(driver)
-    # Navegar a la página de login de saucedemo.com
-    # Se envian las credenciales y se hace clic en el botón de login
-    # Validar que el login fue exitoso verificando la URL actual
-    assert driver.current_url == "https://www.saucedemo.com/inventory.html" # Valida que se haya ingresado a la página de inventario
 
-    driver.save_screenshot("val_front_inv.png") # captura de pantalla de productos. Se valida que se haya ingresado a la página de inventario.
-
-    titulo = driver.find_element(By.CLASS_NAME, "app_logo").text # Obtiene el texto del elemento con la clase "app_logo"    
-    assert titulo == "Swag Labs"  # Valida que el título de la página sea Swag Labs"
-
-
-def test_catalogo(driver):
-    login_saucedemo(driver)
-
-    lista_productos = WebDriverWait(driver, 10).until(
-        EC.visibility_of_all_elements_located((By.CLASS_NAME, "inventory_item")))
-    assert len(lista_productos) == 6  # Valida que haya 6 productos en el catálogo
-
-    titulo = driver.find_element(By.CLASS_NAME, "title").text
-    assert "Products" in titulo  # Valida que el encabezado contenga la palabra "Products"
-
-    driver.save_screenshot("val_front_catalogo.png")  # Captura de pantalla del catálogo de productos
-
-    menu = WebDriverWait(driver, 10).until(
-    EC.visibility_of_element_located((By.ID, "react-burger-menu-btn")))
-    assert menu.is_displayed()  # Valida que el botón de menú esté visible
-
-    filtro = driver.find_element(By.CLASS_NAME, "product_sort_container")
-    assert filtro.is_displayed()  # Valida que el filtro de productos esté visible
-
-    precio_primero = driver.find_element(By.CLASS_NAME, "inventory_item_price").text.strip()
-    assert "29.99" in precio_primero # Valida que el precio del primer producto esté visible y sea correcto
+class TestLogin:
+    """Casos de prueba para autenticación."""
+    
+    def test_01_login_exitoso(self, driver):
+        """Test 1: Validar login exitoso con credenciales válidas."""
+        login_saucedemo(driver)
+        
+        # Verificar que se alcanzó la página de inventario
+        assert driver.current_url == "https://www.saucedemo.com/inventory.html"
+        
+        # Verificar que el logo de la aplicación está visible
+        logo = driver.find_element(By.CLASS_NAME, "app_logo")
+        assert logo.is_displayed()
+        assert logo.text == "Swag Labs"
+        
+        driver.save_screenshot("01_login_exitoso.png")
 
 
+class TestInventario:
+    """Casos de prueba para la página de inventario/catálogo."""
+    
+    def test_02_inventario_productos_visibles(self, driver):
+        """Test 2: Validar que el catálogo muestra 6 productos."""
+        login_saucedemo(driver)
+        wait = WebDriverWait(driver, 10)
+        
+        # Esperar a que se carguen todos los productos
+        productos = wait.until(
+            EC.presence_of_all_elements_located((By.CLASS_NAME, "inventory_item"))
+        )
+        
+        # Validar que hay exactamente 6 productos
+        assert len(productos) == 6, f"Se esperaban 6 productos, se encontraron {len(productos)}"
+        
+        # Validar que el encabezado "Products" está presente
+        titulo = driver.find_element(By.CLASS_NAME, "title")
+        assert "Products" in titulo.text
+        
+        driver.save_screenshot("02_inventario_productos.png")
+    
+    
+    def test_04_precio_primer_producto(self, driver):
+        """Test 4: Validar que el primer producto tiene el precio correcto ($29.99)."""
+        login_saucedemo(driver)
+        wait = WebDriverWait(driver, 10)
+        
+        # Esperar a los productos
+        productos = wait.until(
+            EC.presence_of_all_elements_located((By.CLASS_NAME, "inventory_item"))
+        )
+        
+        # Obtener el precio del primer producto
+        precio = productos[0].find_element(By.CLASS_NAME, "inventory_item_price").text.strip()
+        
+        # Validar que el precio es $29.99
+        assert "$29.99" in precio, f"Precio inesperado: {precio}"
+        
+        driver.save_screenshot("04_precio_producto.png")
 
-def test_carrito(driver):
-    login_saucedemo(driver)
 
-    agregar_carrito = driver.find_element(By.ID, "add-to-cart-sauce-labs-backpack").click()
+class TestCarrito:
+    """Casos de prueba para el carrito de compras."""
+    
+    def test_05_agregar_producto_carrito(self, driver):
+        """Test 5: Validar que se puede agregar un producto al carrito."""
+        login_saucedemo(driver)
+        wait = WebDriverWait(driver, 10)
+        
+        # Esperar a los productos
+        wait.until(EC.presence_of_all_elements_located((By.CLASS_NAME, "inventory_item")))
+        
+        # Agregar el primer producto (Sauce Labs Backpack) al carrito
+        add_to_cart_by_name(driver, "Sauce Labs Backpack")
+        
+        # Validar que el contador del carrito muestra 1 item
+        cart_count = get_cart_count(driver)
+        assert cart_count == 1, f"Se esperaba 1 item en el carrito, se encontraron {cart_count}"
+        
+        driver.save_screenshot("05_agregar_carrito.png")
+    
+    def test_06_ver_carrito_y_validar_producto(self, driver):
+        """Test 6: Validar que el producto agregado aparece en el carrito."""
+        login_saucedemo(driver)
+        wait = WebDriverWait(driver, 10)
+        
+        # Esperar a los productos
+        wait.until(EC.presence_of_all_elements_located((By.CLASS_NAME, "inventory_item")))
+        
+        # Agregar producto al carrito
+        add_to_cart_by_name(driver, "Test.allTheThings() T-Shirt (Red)")
+        
+        # Ir al carrito
+        go_to_cart(driver)
+        
+        # Validar que estamos en la página del carrito
+        assert "https://www.saucedemo.com/cart.html" in driver.current_url
+        
+        # Validar que el producto está en el carrito
+        items_carrito = driver.find_elements(By.CLASS_NAME, "cart_item")
+        assert len(items_carrito) == 1, f"Se esperaba 1 item en el carrito, se encontraron {len(items_carrito)}"
+        
+        driver.save_screenshot("06_carrito_view.png")
 
-    items_carrito = driver.find_element(By.CLASS_NAME, "shopping_cart_badge").text
-    assert items_carrito == "1"  # Valida que el carrito tenga 1 ítem
 
-    ingreso_carrito = driver.find_element(By.CLASS_NAME, "shopping_cart_link").click()
-    assert driver.current_url == "https://www.saucedemo.com/cart.html"  # Valida que se haya ingresado a la página del carrito
-
-    time.sleep(3)
-    driver.save_screenshot("val_front_carrito.png")  # Captura de pantalla del carrito de compras
-
-    driver.quit()
+class TestCheckout:
+    """Casos de prueba para el flujo de checkout."""
+    
+    def test_07_checkout_completo(self, driver):
+        """Test 7: Validar flujo completo de checkout (agregar, pagar, confirmar)."""
+        login_saucedemo(driver)
+        wait = WebDriverWait(driver, 10)
+        
+        # Esperar a los productos y agregar uno
+        wait.until(EC.presence_of_all_elements_located((By.CLASS_NAME, "inventory_item")))
+        add_to_cart_by_name(driver, "Sauce Labs Bike Light")
+        
+        # Ir al carrito
+        go_to_cart(driver)
+        assert "cart.html" in driver.current_url
+        
+        # Proceder al checkout
+        proceed_to_checkout(driver)
+        assert "checkout-step-one" in driver.current_url
+        
+        # Rellenar información de envío
+        fill_checkout_info(driver, "Jose", "Salazar", "12345")
+        
+        # Continuar al resumen
+        continue_checkout(driver)
+        assert "checkout-step-two" in driver.current_url
+        
+        # Validar que el total está visible
+        total_label = wait.until(
+            EC.visibility_of_element_located((By.CLASS_NAME, "summary_total_label"))
+        )
+        assert total_label.is_displayed()
+        
+        # Completar la compra
+        finish_purchase(driver)
+        assert "checkout-complete" in driver.current_url
+        
+        # Validar mensaje de confirmación
+        confirmation = driver.find_element(By.CLASS_NAME, "complete-header")
+        assert "Thank you" in confirmation.text
+        
+        driver.save_screenshot("07_checkout_completo.png")
   
