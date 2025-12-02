@@ -6,6 +6,8 @@ from selenium.webdriver.chrome.service import Service
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 import time
+import os
+import datetime
 
 
 URL = "https://www.saucedemo.com/"
@@ -142,5 +144,29 @@ def finish_purchase(driver):
     finish_btn = wait.until(EC.element_to_be_clickable((By.ID, "finish")))
     finish_btn.click()
     wait.until(EC.url_contains("/checkout-complete"))
+
+
+def save_screenshot(driver, test_name: str = None, folder: str = "screenshots") -> str:
+    """Guarda una captura con nombre que incluye el test (opcional) y la fecha/hora.
+
+    Args:
+        driver: WebDriver
+        test_name: nombre del test o etiqueta a incluir en el archivo
+        folder: carpeta donde guardar la captura
+
+    Returns:
+        Ruta del archivo guardado
+    """
+    ts = datetime.datetime.now().strftime("%Y%m%d_%H%M%S")
+    safe_name = test_name.replace(" ", "_") if test_name else "test"
+    filename = f"{safe_name}_{ts}.png"
+    os.makedirs(folder, exist_ok=True)
+    path = os.path.join(folder, filename)
+    try:
+        driver.save_screenshot(path)
+    except Exception:
+        # No interrumpir si falla la captura
+        path = ""
+    return path
     
 
