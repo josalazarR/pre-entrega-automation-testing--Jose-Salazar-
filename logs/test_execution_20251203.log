@@ -1,0 +1,187 @@
+2025-12-03 11:42:53 - pytest - INFO - [driver:20] - Configurando WebDriver Chrome
+2025-12-03 11:42:58 - pytest - DEBUG - [driver:22] - Driver Chrome inicializado correctamente
+2025-12-03 11:42:58 - pytest - INFO - [pytest_runtest_makereport:49] - [SETUP] test_01_login_exitoso
+2025-12-03 11:42:58 - utils.log_decorators - INFO - [wrapper:26] - Iniciando: LoginPage.open()
+2025-12-03 11:42:58 - pages.login_page - INFO - [open:21] - Accediendo a: https://www.saucedemo.com/
+2025-12-03 11:42:58 - pages.login_page - DEBUG - [open:23] - Página cargada: https://www.saucedemo.com/
+2025-12-03 11:42:58 - utils.log_decorators - DEBUG - [wrapper:30] - Completado: LoginPage.open
+2025-12-03 11:42:58 - utils.log_decorators - INFO - [wrapper:26] - Iniciando: LoginPage.login('standard_user', 'secret_sauce')
+2025-12-03 11:42:58 - pages.login_page - INFO - [login:28] - Iniciando login con usuario: standard_user
+2025-12-03 11:42:58 - pages.login_page - DEBUG - [login:30] - Campo de usuario limpiado
+2025-12-03 11:42:58 - pages.login_page - DEBUG - [login:32] - Usuario ingresado: standard_user
+2025-12-03 11:42:58 - pages.login_page - DEBUG - [login:34] - Contraseña ingresada
+2025-12-03 11:42:59 - pages.login_page - INFO - [login:36] - Botón de login clickeado
+2025-12-03 11:42:59 - utils.log_decorators - DEBUG - [wrapper:30] - Completado: LoginPage.login
+2025-12-03 11:42:59 - pytest - INFO - [pytest_runtest_makereport:51] - [EJECUTANDO] test_01_login_exitoso
+2025-12-03 11:42:59 - pytest - INFO - [pytest_runtest_makereport:58] - [PASÓ] test_01_login_exitoso
+2025-12-03 11:43:00 - pytest - DEBUG - [driver:25] - Cerrando WebDriver Chrome
+2025-12-03 11:43:02 - pytest - INFO - [pytest_runtest_makereport:53] - [TEARDOWN] test_01_login_exitoso
+2025-12-03 11:43:26 - pytest - INFO - [driver:20] - Configurando WebDriver Chrome
+2025-12-03 11:43:29 - pytest - DEBUG - [driver:22] - Driver Chrome inicializado correctamente
+2025-12-03 11:43:29 - pytest - INFO - [pytest_runtest_makereport:49] - [SETUP] test_05_agregar_producto_carrito
+2025-12-03 11:43:29 - utils.log_decorators - INFO - [wrapper:26] - Iniciando: LoginPage.open()
+2025-12-03 11:43:29 - pages.login_page - INFO - [open:21] - Accediendo a: https://www.saucedemo.com/
+2025-12-03 11:43:29 - pages.login_page - DEBUG - [open:23] - Página cargada: https://www.saucedemo.com/
+2025-12-03 11:43:29 - utils.log_decorators - DEBUG - [wrapper:30] - Completado: LoginPage.open
+2025-12-03 11:43:29 - utils.log_decorators - INFO - [wrapper:26] - Iniciando: LoginPage.login('standard_user', 'secret_sauce')
+2025-12-03 11:43:29 - pages.login_page - INFO - [login:28] - Iniciando login con usuario: standard_user
+2025-12-03 11:43:29 - pages.login_page - DEBUG - [login:30] - Campo de usuario limpiado
+2025-12-03 11:43:30 - pages.login_page - DEBUG - [login:32] - Usuario ingresado: standard_user
+2025-12-03 11:43:30 - pages.login_page - DEBUG - [login:34] - Contraseña ingresada
+2025-12-03 11:43:30 - pages.login_page - INFO - [login:36] - Botón de login clickeado
+2025-12-03 11:43:30 - utils.log_decorators - DEBUG - [wrapper:30] - Completado: LoginPage.login
+2025-12-03 11:43:30 - utils.log_decorators - INFO - [wrapper:26] - Iniciando: InventoryPage.add_to_cart_by_name('Sauce Labs Backpack')
+2025-12-03 11:43:30 - pages.inventory_page - INFO - [add_to_cart_by_name:75] - Buscando producto para agregar al carrito: Sauce Labs Backpack
+2025-12-03 11:43:30 - utils.log_decorators - INFO - [wrapper:26] - Iniciando: InventoryPage.listar_productos()
+2025-12-03 11:43:30 - pages.inventory_page - INFO - [listar_productos:39] - Se encontraron 6 productos
+2025-12-03 11:43:30 - utils.log_decorators - DEBUG - [wrapper:30] - Completado: InventoryPage.listar_productos
+2025-12-03 11:43:30 - pages.inventory_page - DEBUG - [add_to_cart_by_name:80] - Producto encontrado: Sauce Labs Backpack
+2025-12-03 11:43:30 - pages.inventory_page - INFO - [add_to_cart_by_name:82] - Producto 'Sauce Labs Backpack' agregado al carrito
+2025-12-03 11:43:30 - utils.log_decorators - DEBUG - [wrapper:30] - Completado: InventoryPage.add_to_cart_by_name
+2025-12-03 11:43:30 - pytest - INFO - [pytest_runtest_makereport:51] - [EJECUTANDO] test_05_agregar_producto_carrito
+2025-12-03 11:43:30 - pytest - INFO - [pytest_runtest_makereport:58] - [PASÓ] test_05_agregar_producto_carrito
+2025-12-03 11:43:31 - pytest - DEBUG - [driver:25] - Cerrando WebDriver Chrome
+2025-12-03 11:43:33 - pytest - INFO - [pytest_runtest_makereport:53] - [TEARDOWN] test_05_agregar_producto_carrito
+2025-12-03 11:43:33 - pytest - INFO - [driver:20] - Configurando WebDriver Chrome
+2025-12-03 11:43:40 - pytest - DEBUG - [driver:22] - Driver Chrome inicializado correctamente
+2025-12-03 11:43:40 - pytest - INFO - [pytest_runtest_makereport:49] - [SETUP] test_06_ver_carrito_y_validar_producto
+2025-12-03 11:43:40 - utils.log_decorators - INFO - [wrapper:26] - Iniciando: LoginPage.open()
+2025-12-03 11:43:40 - pages.login_page - INFO - [open:21] - Accediendo a: https://www.saucedemo.com/
+2025-12-03 11:43:41 - pages.login_page - DEBUG - [open:23] - Página cargada: https://www.saucedemo.com/
+2025-12-03 11:43:41 - utils.log_decorators - DEBUG - [wrapper:30] - Completado: LoginPage.open
+2025-12-03 11:43:41 - utils.log_decorators - INFO - [wrapper:26] - Iniciando: LoginPage.login('standard_user', 'secret_sauce')
+2025-12-03 11:43:41 - pages.login_page - INFO - [login:28] - Iniciando login con usuario: standard_user
+2025-12-03 11:43:41 - pages.login_page - DEBUG - [login:30] - Campo de usuario limpiado
+2025-12-03 11:43:41 - pages.login_page - DEBUG - [login:32] - Usuario ingresado: standard_user
+2025-12-03 11:43:41 - pages.login_page - DEBUG - [login:34] - Contraseña ingresada
+2025-12-03 11:43:41 - pages.login_page - INFO - [login:36] - Botón de login clickeado
+2025-12-03 11:43:41 - utils.log_decorators - DEBUG - [wrapper:30] - Completado: LoginPage.login
+2025-12-03 11:43:41 - utils.log_decorators - INFO - [wrapper:26] - Iniciando: InventoryPage.add_to_cart_by_name('Sauce Labs Backpack')
+2025-12-03 11:43:41 - pages.inventory_page - INFO - [add_to_cart_by_name:75] - Buscando producto para agregar al carrito: Sauce Labs Backpack
+2025-12-03 11:43:41 - utils.log_decorators - INFO - [wrapper:26] - Iniciando: InventoryPage.listar_productos()
+2025-12-03 11:43:41 - pages.inventory_page - INFO - [listar_productos:39] - Se encontraron 6 productos
+2025-12-03 11:43:41 - utils.log_decorators - DEBUG - [wrapper:30] - Completado: InventoryPage.listar_productos
+2025-12-03 11:43:41 - pages.inventory_page - DEBUG - [add_to_cart_by_name:80] - Producto encontrado: Sauce Labs Backpack
+2025-12-03 11:43:41 - pages.inventory_page - INFO - [add_to_cart_by_name:82] - Producto 'Sauce Labs Backpack' agregado al carrito
+2025-12-03 11:43:41 - utils.log_decorators - DEBUG - [wrapper:30] - Completado: InventoryPage.add_to_cart_by_name
+2025-12-03 11:43:42 - pytest - INFO - [pytest_runtest_makereport:51] - [EJECUTANDO] test_06_ver_carrito_y_validar_producto
+2025-12-03 11:43:42 - pytest - INFO - [pytest_runtest_makereport:58] - [PASÓ] test_06_ver_carrito_y_validar_producto
+2025-12-03 11:43:43 - pytest - DEBUG - [driver:25] - Cerrando WebDriver Chrome
+2025-12-03 11:43:45 - pytest - INFO - [pytest_runtest_makereport:53] - [TEARDOWN] test_06_ver_carrito_y_validar_producto
+2025-12-03 11:43:45 - pytest - INFO - [driver:20] - Configurando WebDriver Chrome
+2025-12-03 11:43:52 - pytest - DEBUG - [driver:22] - Driver Chrome inicializado correctamente
+2025-12-03 11:43:52 - pytest - INFO - [pytest_runtest_makereport:49] - [SETUP] test_07_proceso_checkout_completo
+2025-12-03 11:43:52 - utils.log_decorators - INFO - [wrapper:26] - Iniciando: LoginPage.open()
+2025-12-03 11:43:52 - pages.login_page - INFO - [open:21] - Accediendo a: https://www.saucedemo.com/
+2025-12-03 11:43:53 - pages.login_page - DEBUG - [open:23] - Página cargada: https://www.saucedemo.com/
+2025-12-03 11:43:53 - utils.log_decorators - DEBUG - [wrapper:30] - Completado: LoginPage.open
+2025-12-03 11:43:53 - utils.log_decorators - INFO - [wrapper:26] - Iniciando: LoginPage.login('standard_user', 'secret_sauce')
+2025-12-03 11:43:53 - pages.login_page - INFO - [login:28] - Iniciando login con usuario: standard_user
+2025-12-03 11:43:53 - pages.login_page - DEBUG - [login:30] - Campo de usuario limpiado
+2025-12-03 11:43:53 - pages.login_page - DEBUG - [login:32] - Usuario ingresado: standard_user
+2025-12-03 11:43:53 - pages.login_page - DEBUG - [login:34] - Contraseña ingresada
+2025-12-03 11:43:53 - pages.login_page - INFO - [login:36] - Botón de login clickeado
+2025-12-03 11:43:53 - utils.log_decorators - DEBUG - [wrapper:30] - Completado: LoginPage.login
+2025-12-03 11:43:53 - utils.log_decorators - INFO - [wrapper:26] - Iniciando: InventoryPage.add_to_cart_by_name('Sauce Labs Backpack')
+2025-12-03 11:43:53 - pages.inventory_page - INFO - [add_to_cart_by_name:75] - Buscando producto para agregar al carrito: Sauce Labs Backpack
+2025-12-03 11:43:53 - utils.log_decorators - INFO - [wrapper:26] - Iniciando: InventoryPage.listar_productos()
+2025-12-03 11:43:53 - pages.inventory_page - INFO - [listar_productos:39] - Se encontraron 6 productos
+2025-12-03 11:43:53 - utils.log_decorators - DEBUG - [wrapper:30] - Completado: InventoryPage.listar_productos
+2025-12-03 11:43:53 - pages.inventory_page - DEBUG - [add_to_cart_by_name:80] - Producto encontrado: Sauce Labs Backpack
+2025-12-03 11:43:53 - pages.inventory_page - INFO - [add_to_cart_by_name:82] - Producto 'Sauce Labs Backpack' agregado al carrito
+2025-12-03 11:43:53 - utils.log_decorators - DEBUG - [wrapper:30] - Completado: InventoryPage.add_to_cart_by_name
+2025-12-03 11:43:58 - pytest - INFO - [pytest_runtest_makereport:51] - [EJECUTANDO] test_07_proceso_checkout_completo
+2025-12-03 11:43:58 - pytest - INFO - [pytest_runtest_makereport:58] - [PASÓ] test_07_proceso_checkout_completo
+2025-12-03 11:43:59 - pytest - DEBUG - [driver:25] - Cerrando WebDriver Chrome
+2025-12-03 11:44:01 - pytest - INFO - [pytest_runtest_makereport:53] - [TEARDOWN] test_07_proceso_checkout_completo
+2025-12-03 11:44:01 - pytest - INFO - [driver:20] - Configurando WebDriver Chrome
+2025-12-03 11:44:08 - pytest - DEBUG - [driver:22] - Driver Chrome inicializado correctamente
+2025-12-03 11:44:08 - pytest - INFO - [pytest_runtest_makereport:49] - [SETUP] test_02_inventario_productos_visibles
+2025-12-03 11:44:08 - utils.log_decorators - INFO - [wrapper:26] - Iniciando: LoginPage.open()
+2025-12-03 11:44:08 - pages.login_page - INFO - [open:21] - Accediendo a: https://www.saucedemo.com/
+2025-12-03 11:44:09 - pages.login_page - DEBUG - [open:23] - Página cargada: https://www.saucedemo.com/
+2025-12-03 11:44:09 - utils.log_decorators - DEBUG - [wrapper:30] - Completado: LoginPage.open
+2025-12-03 11:44:09 - utils.log_decorators - INFO - [wrapper:26] - Iniciando: LoginPage.login('standard_user', 'secret_sauce')
+2025-12-03 11:44:09 - pages.login_page - INFO - [login:28] - Iniciando login con usuario: standard_user
+2025-12-03 11:44:09 - pages.login_page - DEBUG - [login:30] - Campo de usuario limpiado
+2025-12-03 11:44:09 - pages.login_page - DEBUG - [login:32] - Usuario ingresado: standard_user
+2025-12-03 11:44:09 - pages.login_page - DEBUG - [login:34] - Contraseña ingresada
+2025-12-03 11:44:09 - pages.login_page - INFO - [login:36] - Botón de login clickeado
+2025-12-03 11:44:09 - utils.log_decorators - DEBUG - [wrapper:30] - Completado: LoginPage.login
+2025-12-03 11:44:09 - utils.log_decorators - INFO - [wrapper:26] - Iniciando: InventoryPage.listar_productos()
+2025-12-03 11:44:09 - pages.inventory_page - INFO - [listar_productos:39] - Se encontraron 6 productos
+2025-12-03 11:44:09 - utils.log_decorators - DEBUG - [wrapper:30] - Completado: InventoryPage.listar_productos
+2025-12-03 11:44:09 - utils.log_decorators - INFO - [wrapper:26] - Iniciando: InventoryPage.obtener_titulo()
+2025-12-03 11:44:09 - pages.inventory_page - INFO - [obtener_titulo:33] - Título de página: Products
+2025-12-03 11:44:09 - utils.log_decorators - DEBUG - [wrapper:30] - Completado: InventoryPage.obtener_titulo
+2025-12-03 11:44:09 - pytest - INFO - [pytest_runtest_makereport:51] - [EJECUTANDO] test_02_inventario_productos_visibles
+2025-12-03 11:44:09 - pytest - INFO - [pytest_runtest_makereport:58] - [PASÓ] test_02_inventario_productos_visibles
+2025-12-03 11:44:10 - pytest - DEBUG - [driver:25] - Cerrando WebDriver Chrome
+2025-12-03 11:44:13 - pytest - INFO - [pytest_runtest_makereport:53] - [TEARDOWN] test_02_inventario_productos_visibles
+2025-12-03 11:44:13 - pytest - INFO - [driver:20] - Configurando WebDriver Chrome
+2025-12-03 11:44:20 - pytest - DEBUG - [driver:22] - Driver Chrome inicializado correctamente
+2025-12-03 11:44:20 - pytest - INFO - [pytest_runtest_makereport:49] - [SETUP] test_04_precio_primer_producto
+2025-12-03 11:44:20 - utils.log_decorators - INFO - [wrapper:26] - Iniciando: LoginPage.open()
+2025-12-03 11:44:20 - pages.login_page - INFO - [open:21] - Accediendo a: https://www.saucedemo.com/
+2025-12-03 11:44:20 - pages.login_page - DEBUG - [open:23] - Página cargada: https://www.saucedemo.com/
+2025-12-03 11:44:20 - utils.log_decorators - DEBUG - [wrapper:30] - Completado: LoginPage.open
+2025-12-03 11:44:20 - utils.log_decorators - INFO - [wrapper:26] - Iniciando: LoginPage.login('standard_user', 'secret_sauce')
+2025-12-03 11:44:20 - pages.login_page - INFO - [login:28] - Iniciando login con usuario: standard_user
+2025-12-03 11:44:21 - pages.login_page - DEBUG - [login:30] - Campo de usuario limpiado
+2025-12-03 11:44:21 - pages.login_page - DEBUG - [login:32] - Usuario ingresado: standard_user
+2025-12-03 11:44:21 - pages.login_page - DEBUG - [login:34] - Contraseña ingresada
+2025-12-03 11:44:21 - pages.login_page - INFO - [login:36] - Botón de login clickeado
+2025-12-03 11:44:21 - utils.log_decorators - DEBUG - [wrapper:30] - Completado: LoginPage.login
+2025-12-03 11:44:21 - utils.log_decorators - INFO - [wrapper:26] - Iniciando: InventoryPage.precio_primer_producto()
+2025-12-03 11:44:21 - utils.log_decorators - INFO - [wrapper:26] - Iniciando: InventoryPage.listar_productos()
+2025-12-03 11:44:21 - pages.inventory_page - INFO - [listar_productos:39] - Se encontraron 6 productos
+2025-12-03 11:44:21 - utils.log_decorators - DEBUG - [wrapper:30] - Completado: InventoryPage.listar_productos
+2025-12-03 11:44:21 - pages.inventory_page - DEBUG - [precio_primer_producto:54] - Precio primer producto: $29.99
+2025-12-03 11:44:21 - utils.log_decorators - DEBUG - [wrapper:30] - Completado: InventoryPage.precio_primer_producto
+2025-12-03 11:44:21 - pytest - INFO - [pytest_runtest_makereport:51] - [EJECUTANDO] test_04_precio_primer_producto
+2025-12-03 11:44:21 - pytest - INFO - [pytest_runtest_makereport:58] - [PASÓ] test_04_precio_primer_producto
+2025-12-03 11:44:22 - pytest - DEBUG - [driver:25] - Cerrando WebDriver Chrome
+2025-12-03 11:44:24 - pytest - INFO - [pytest_runtest_makereport:53] - [TEARDOWN] test_04_precio_primer_producto
+2025-12-03 11:44:24 - pytest - INFO - [driver:20] - Configurando WebDriver Chrome
+2025-12-03 11:44:32 - pytest - DEBUG - [driver:22] - Driver Chrome inicializado correctamente
+2025-12-03 11:44:32 - pytest - INFO - [pytest_runtest_makereport:49] - [SETUP] test_01_login_exitoso
+2025-12-03 11:44:32 - utils.log_decorators - INFO - [wrapper:26] - Iniciando: LoginPage.open()
+2025-12-03 11:44:32 - pages.login_page - INFO - [open:21] - Accediendo a: https://www.saucedemo.com/
+2025-12-03 11:44:32 - pages.login_page - DEBUG - [open:23] - Página cargada: https://www.saucedemo.com/
+2025-12-03 11:44:32 - utils.log_decorators - DEBUG - [wrapper:30] - Completado: LoginPage.open
+2025-12-03 11:44:32 - utils.log_decorators - INFO - [wrapper:26] - Iniciando: LoginPage.login('standard_user', 'secret_sauce')
+2025-12-03 11:44:32 - pages.login_page - INFO - [login:28] - Iniciando login con usuario: standard_user
+2025-12-03 11:44:32 - pages.login_page - DEBUG - [login:30] - Campo de usuario limpiado
+2025-12-03 11:44:32 - pages.login_page - DEBUG - [login:32] - Usuario ingresado: standard_user
+2025-12-03 11:44:32 - pages.login_page - DEBUG - [login:34] - Contraseña ingresada
+2025-12-03 11:44:32 - pages.login_page - INFO - [login:36] - Botón de login clickeado
+2025-12-03 11:44:32 - utils.log_decorators - DEBUG - [wrapper:30] - Completado: LoginPage.login
+2025-12-03 11:44:33 - pytest - INFO - [pytest_runtest_makereport:51] - [EJECUTANDO] test_01_login_exitoso
+2025-12-03 11:44:33 - pytest - INFO - [pytest_runtest_makereport:58] - [PASÓ] test_01_login_exitoso
+2025-12-03 11:44:34 - pytest - DEBUG - [driver:25] - Cerrando WebDriver Chrome
+2025-12-03 11:44:36 - pytest - INFO - [pytest_runtest_makereport:53] - [TEARDOWN] test_01_login_exitoso
+2025-12-03 11:44:36 - pytest - INFO - [driver:20] - Configurando WebDriver Chrome
+2025-12-03 11:44:43 - pytest - DEBUG - [driver:22] - Driver Chrome inicializado correctamente
+2025-12-03 11:44:43 - pytest - INFO - [pytest_runtest_makereport:49] - [SETUP] test_login_invalido
+2025-12-03 11:44:43 - utils.log_decorators - INFO - [wrapper:26] - Iniciando: LoginPage.open()
+2025-12-03 11:44:43 - pages.login_page - INFO - [open:21] - Accediendo a: https://www.saucedemo.com/
+2025-12-03 11:44:43 - pages.login_page - DEBUG - [open:23] - Página cargada: https://www.saucedemo.com/
+2025-12-03 11:44:43 - utils.log_decorators - DEBUG - [wrapper:30] - Completado: LoginPage.open
+2025-12-03 11:44:43 - utils.log_decorators - INFO - [wrapper:26] - Iniciando: LoginPage.login('usuario_invalido', 'contrasena_incorrecta')
+2025-12-03 11:44:43 - pages.login_page - INFO - [login:28] - Iniciando login con usuario: usuario_invalido
+2025-12-03 11:44:44 - pages.login_page - DEBUG - [login:30] - Campo de usuario limpiado
+2025-12-03 11:44:44 - pages.login_page - DEBUG - [login:32] - Usuario ingresado: usuario_invalido
+2025-12-03 11:44:44 - pages.login_page - DEBUG - [login:34] - Contraseña ingresada
+2025-12-03 11:44:44 - pages.login_page - INFO - [login:36] - Botón de login clickeado
+2025-12-03 11:44:44 - utils.log_decorators - DEBUG - [wrapper:30] - Completado: LoginPage.login
+2025-12-03 11:44:44 - utils.log_decorators - INFO - [wrapper:26] - Iniciando: LoginPage.is_error_visible()
+2025-12-03 11:44:44 - pages.login_page - WARNING - [is_error_visible:50] - Error visible en página: True
+2025-12-03 11:44:44 - utils.log_decorators - DEBUG - [wrapper:30] - Completado: LoginPage.is_error_visible
+2025-12-03 11:44:44 - utils.log_decorators - INFO - [wrapper:26] - Iniciando: LoginPage.get_error_text()
+2025-12-03 11:44:44 - pages.login_page - INFO - [get_error_text:40] - Obteniendo texto de error
+2025-12-03 11:44:44 - pages.login_page - WARNING - [get_error_text:43] - Error encontrado: Epic sadface: Username and password do not match any user in this service
+2025-12-03 11:44:44 - utils.log_decorators - DEBUG - [wrapper:30] - Completado: LoginPage.get_error_text
+2025-12-03 11:44:44 - pytest - INFO - [pytest_runtest_makereport:51] - [EJECUTANDO] test_login_invalido
+2025-12-03 11:44:44 - pytest - INFO - [pytest_runtest_makereport:58] - [PASÓ] test_login_invalido
+2025-12-03 11:44:45 - pytest - DEBUG - [driver:25] - Cerrando WebDriver Chrome
+2025-12-03 11:44:47 - pytest - INFO - [pytest_runtest_makereport:53] - [TEARDOWN] test_login_invalido

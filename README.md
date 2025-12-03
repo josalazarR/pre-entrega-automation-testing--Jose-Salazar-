@@ -164,7 +164,49 @@ Si Chrome/ChromeDriver están activos, ciérralos y reintenta.
 
 ---
 
-## 🚀 Próximas Mejoras
+## 📋 Sistema de Logging Automatizado
+
+Se ha implementado un **sistema de logging completo** que registra automáticamente todos los pasos clave durante la ejecución:
+
+### Características
+- ✅ **Logging automático** en Page Objects con decorador `@log_step()`
+- ✅ **Logs en archivo y consola** simultáneamente
+- ✅ **Rotación automática** de archivos (10 MB máximo)
+- ✅ **Niveles**: DEBUG, INFO, WARNING, ERROR
+- ✅ **Trazabilidad completa** con timestamps y líneas de código
+
+### Archivos de Logging
+```
+logs/
+└── test_execution_20251203.log  # Se crea automáticamente cada día
+```
+
+### Uso en Page Objects
+```python
+from utils.logger_setup import LoggerSetup
+from utils.log_decorators import log_step
+
+class LoginPage:
+    def __init__(self, driver):
+        self.logger = LoggerSetup.setup_logger(__name__)
+    
+    @log_step()
+    def login(self, username, password):
+        self.logger.info(f"Ingresando usuario: {username}")
+        # ... código ...
+```
+
+### Ejemplo de Salida en Logs
+```
+2025-12-03 11:42:53 - pytest - INFO - [driver:20] - Configurando WebDriver Chrome
+2025-12-03 11:42:58 - utils.log_decorators - INFO - [wrapper:26] - Iniciando: LoginPage.login('standard_user', 'secret_sauce')
+2025-12-03 11:42:58 - pages.login_page - INFO - [login:28] - Iniciando login con usuario: standard_user
+2025-12-03 11:42:59 - pytest - INFO - [pytest_runtest_makereport:58] - [PASÓ] test_01_login_exitoso
+```
+
+**Ver más detalles:** `LOGGING_GUIDE.md` y `LOGGING_IMPLEMENTATION.md`
+
+---
 
 - [ ] Integración con CI/CD (GitHub Actions)
 - [ ] Reportes más detallados
